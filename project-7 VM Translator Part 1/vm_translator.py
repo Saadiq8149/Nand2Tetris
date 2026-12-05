@@ -1,3 +1,4 @@
+import os
 import sys
 from enum import Enum
 
@@ -59,7 +60,7 @@ class Parser:
 
 class CodeWriter:
     def __init__(self, asm_filepath) -> None:
-        self.asm_filename = asm_filepath.split("/")[-1].split(".")[0]
+        self.asm_filename = os.path.splitext(os.path.basename(asm_filepath))[0]
         self.asm_file = open(asm_filepath, "w")
         self.label_counter = 0
 
@@ -71,13 +72,13 @@ class CodeWriter:
             case "sub":
                 self.asm_file.write(arithmetic.SUB)
             case "eq":
-                self.asm_file.write(arithmetic.eq(self.label_counter))
+                self.asm_file.write(arithmetic.cmp(self.label_counter, "JEQ"))
                 self.label_counter += 1
             case "lt":
-                self.asm_file.write(arithmetic.lt(self.label_counter))
+                self.asm_file.write(arithmetic.cmp(self.label_counter, "JLT"))
                 self.label_counter += 1
             case "gt":
-                self.asm_file.write(arithmetic.gt(self.label_counter))
+                self.asm_file.write(arithmetic.cmp(self.label_counter, "JGT"))
                 self.label_counter += 1
             case "and":
                 self.asm_file.write(arithmetic.AND)
@@ -89,7 +90,9 @@ class CodeWriter:
                 self.asm_file.write(arithmetic.NEG)
 
     def write_push_pop(self, command, segment, index):
-        self.asm_file.write(f"//{command} {segment} {index}\n")
+        self.asm_file.write(
+            f"//{'push' if command == CommandType.C_PUSH else 'pop'} {segment} {index}\n"
+        )
         if command == CommandType.C_PUSH:
             match segment:
                 case "constant":
@@ -97,13 +100,13 @@ class CodeWriter:
                 case "static":
                     self.asm_file.write(push_pop.push_static(index, self.asm_filename))
                 case "local":
-                    self.asm_file.write(push_pop.push_local(index))
+                    self.asm_file.write(push_pop.push_memory_segment("LCL", index))
                 case "argument":
-                    self.asm_file.write(push_pop.push_argument(index))
+                    self.asm_file.write(push_pop.push_memory_segment("ARG", index))
                 case "this":
-                    self.asm_file.write(push_pop.push_this(index))
+                    self.asm_file.write(push_pop.push_memory_segment("THIS", index))
                 case "that":
-                    self.asm_file.write(push_pop.push_that(index))
+                    self.asm_file.write(push_pop.push_memory_segment("THAT", index))
                 case "temp":
                     self.asm_file.write(push_pop.push_temp(index))
                 case "pointer":
@@ -113,13 +116,13 @@ class CodeWriter:
                 case "static":
                     self.asm_file.write(push_pop.pop_static(index, self.asm_filename))
                 case "local":
-                    self.asm_file.write(push_pop.pop_local(index))
+                    self.asm_file.write(push_pop.pop_memory_segment("LCL", index))
                 case "argument":
-                    self.asm_file.write(push_pop.pop_argument(index))
+                    self.asm_file.write(push_pop.pop_memory_segment("ARG", index))
                 case "this":
-                    self.asm_file.write(push_pop.pop_this(index))
+                    self.asm_file.write(push_pop.pop_memory_segment("THIS", index))
                 case "that":
-                    self.asm_file.write(push_pop.pop_that(index))
+                    self.asm_file.write(push_pop.pop_memory_segment("THAT", index))
                 case "temp":
                     self.asm_file.write(push_pop.pop_temp(index))
                 case "pointer":
@@ -130,11 +133,12 @@ class CodeWriter:
 
 
 def main():
-    if len(sys.argv) <= 1 or len(sys.argv) > 3:
+    if len(sys.argv) != 2:
         print("USAGE: vm_translator [input].vm")
+        sys.exit(1)
 
     vm_filepath = sys.argv[1]
-    asm_filepath = f"{vm_filepath.split('.')[0]}.asm"
+    asm_filepath = f"{os.path.splitext(vm_filepath)[0]}.asm"
 
     parser = Parser(vm_filepath)
     code_writer = CodeWriter(asm_filepath)
@@ -152,6 +156,8 @@ def main():
                 code_writer.write_push_pop(
                     CommandType.C_PUSH, parser.arg2(), parser.current_command[2]
                 )
+
+    code_writer.close()
 
 
 if __name__ == "__main__":

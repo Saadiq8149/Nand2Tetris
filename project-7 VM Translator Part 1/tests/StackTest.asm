@@ -1,4 +1,4 @@
-//CommandType.C_PUSH constant 17
+//push constant 17
 @17
 D=A
 @SP
@@ -6,7 +6,7 @@ A=M
 M=D
 @SP
 M=M+1
-//CommandType.C_PUSH constant 17
+//push constant 17
 @17
 D=A
 @SP
@@ -32,7 +32,7 @@ M=0
 A=M-1
 M=-1
 (END_0)
-//CommandType.C_PUSH constant 17
+//push constant 17
 @17
 D=A
 @SP
@@ -40,7 +40,7 @@ A=M
 M=D
 @SP
 M=M+1
-//CommandType.C_PUSH constant 16
+//push constant 16
 @16
 D=A
 @SP
@@ -66,7 +66,7 @@ M=0
 A=M-1
 M=-1
 (END_1)
-//CommandType.C_PUSH constant 16
+//push constant 16
 @16
 D=A
 @SP
@@ -74,7 +74,7 @@ A=M
 M=D
 @SP
 M=M+1
-//CommandType.C_PUSH constant 17
+//push constant 17
 @17
 D=A
 @SP
@@ -100,7 +100,7 @@ M=0
 A=M-1
 M=-1
 (END_2)
-//CommandType.C_PUSH constant 892
+//push constant 892
 @892
 D=A
 @SP
@@ -108,7 +108,7 @@ A=M
 M=D
 @SP
 M=M+1
-//CommandType.C_PUSH constant 891
+//push constant 891
 @891
 D=A
 @SP
@@ -134,7 +134,7 @@ M=0
 A=M-1
 M=-1
 (END_3)
-//CommandType.C_PUSH constant 891
+//push constant 891
 @891
 D=A
 @SP
@@ -142,7 +142,7 @@ A=M
 M=D
 @SP
 M=M+1
-//CommandType.C_PUSH constant 892
+//push constant 892
 @892
 D=A
 @SP
@@ -168,7 +168,7 @@ M=0
 A=M-1
 M=-1
 (END_4)
-//CommandType.C_PUSH constant 891
+//push constant 891
 @891
 D=A
 @SP
@@ -176,7 +176,7 @@ A=M
 M=D
 @SP
 M=M+1
-//CommandType.C_PUSH constant 891
+//push constant 891
 @891
 D=A
 @SP
@@ -202,7 +202,7 @@ M=0
 A=M-1
 M=-1
 (END_5)
-//CommandType.C_PUSH constant 32767
+//push constant 32767
 @32767
 D=A
 @SP
@@ -210,7 +210,7 @@ A=M
 M=D
 @SP
 M=M+1
-//CommandType.C_PUSH constant 32766
+//push constant 32766
 @32766
 D=A
 @SP
@@ -236,7 +236,7 @@ M=0
 A=M-1
 M=-1
 (END_6)
-//CommandType.C_PUSH constant 32766
+//push constant 32766
 @32766
 D=A
 @SP
@@ -244,7 +244,7 @@ A=M
 M=D
 @SP
 M=M+1
-//CommandType.C_PUSH constant 32767
+//push constant 32767
 @32767
 D=A
 @SP
@@ -270,7 +270,7 @@ M=0
 A=M-1
 M=-1
 (END_7)
-//CommandType.C_PUSH constant 32766
+//push constant 32766
 @32766
 D=A
 @SP
@@ -278,7 +278,7 @@ A=M
 M=D
 @SP
 M=M+1
-//CommandType.C_PUSH constant 32766
+//push constant 32766
 @32766
 D=A
 @SP
@@ -304,7 +304,7 @@ M=0
 A=M-1
 M=-1
 (END_8)
-//CommandType.C_PUSH constant 57
+//push constant 57
 @57
 D=A
 @SP
@@ -312,7 +312,7 @@ A=M
 M=D
 @SP
 M=M+1
-//CommandType.C_PUSH constant 31
+//push constant 31
 @31
 D=A
 @SP
@@ -320,7 +320,7 @@ A=M
 M=D
 @SP
 M=M+1
-//CommandType.C_PUSH constant 53
+//push constant 53
 @53
 D=A
 @SP
@@ -334,7 +334,7 @@ AM=M-1
 D=M
 A=A-1
 M=D+M
-//CommandType.C_PUSH constant 112
+//push constant 112
 @112
 D=A
 @SP
@@ -358,7 +358,7 @@ AM=M-1
 D=M
 A=A-1
 M=D&M
-//CommandType.C_PUSH constant 82
+//push constant 82
 @82
 D=A
 @SP

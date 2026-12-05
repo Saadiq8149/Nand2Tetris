@@ -13,56 +13,14 @@ M=M-D
 """
 
 
-def eq(label_counter):
+def cmp(label_counter, cmp_type):
     return f"""@SP
 AM=M-1
 D=M
 A=A-1
 D=M-D
 @TRUE_{label_counter}
-D;JEQ
-@SP
-A=M-1
-M=0
-@END_{label_counter}
-0;JMP
-(TRUE_{label_counter})
-@SP
-A=M-1
-M=-1
-(END_{label_counter})
-"""
-
-
-def lt(label_counter):
-    return f"""@SP
-AM=M-1
-D=M
-A=A-1
-D=M-D
-@TRUE_{label_counter}
-D;JLT
-@SP
-A=M-1
-M=0
-@END_{label_counter}
-0;JMP
-(TRUE_{label_counter})
-@SP
-A=M-1
-M=-1
-(END_{label_counter})
-"""
-
-
-def gt(label_counter):
-    return f"""@SP
-AM=M-1
-D=M
-A=A-1
-D=M-D
-@TRUE_{label_counter}
-D;JGT
+D;{cmp_type}
 @SP
 A=M-1
 M=0
