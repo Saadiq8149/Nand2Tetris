@@ -8,7 +8,6 @@ class CommandType(Enum):
     C_LABEL = 3
     C_GOTO = 4
     C_IF = 5
-    # TODO
     C_FUNCTION = 6
     C_RETURN = 7
     C_CALL = 8
