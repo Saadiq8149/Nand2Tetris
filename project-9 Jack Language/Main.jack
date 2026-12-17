@@ -1,0 +1,24 @@
+class Main {
+    function void main() {
+        var Array masks;
+        var SevenSegment s;
+
+        let masks = Array.new(10);
+
+        let masks[0] = 63;
+        let masks[1] = 6;
+        let masks[2] = 91;
+        let masks[3] = 79;
+        let masks[4] = 102;
+        let masks[5] = 109;
+        let masks[6] = 125;
+        let masks[7] = 7;
+        let masks[8] = 127;
+        let masks[9] = 111;
+
+        let s = SevenSegment.new(masks[5], 100, 100);
+        do s.draw();
+
+        return;
+    }
+}

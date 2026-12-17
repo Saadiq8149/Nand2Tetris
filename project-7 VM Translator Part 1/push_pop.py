@@ -57,10 +57,10 @@ def pop_temp(index):
 
 
 def push_pointer(index):
-    reg = "THIS" if str(index) == "0" else "THAT"
+    reg = "THIS" if index == "0" else "THAT"
     return f"@{reg}\nD=M\n{PUSH_D}"
 
 
 def pop_pointer(index):
-    reg = "THIS" if str(index) == "0" else "THAT"
+    reg = "THIS" if index == "0" else "THAT"
     return f"{POP_D}@{reg}\nM=D\n"

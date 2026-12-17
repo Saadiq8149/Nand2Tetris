@@ -1,0 +1,45 @@
+class SevenSegment {
+    field int digit, x, y, size;
+
+    constructor SevenSegment new(int num, int px, int py) {
+        let digit = num;
+        let size = 50;
+        let x = px;
+        let y = py;
+
+        return this;
+    }
+
+    method void dispose() {
+        do Memory.deAlloc(this);
+        return;
+    }
+
+    method void draw() {
+        do Screen.setColor(true);
+
+        if ((digit & 1) > 0) {
+            do Screen.drawRectangle(x, y, x+size, y+2);
+        }
+        if ((digit & 2) > 0) {
+            do Screen.drawRectangle(x+size-2, y, x+size, y+size);
+        }
+        if ((digit & 4) > 0) {
+            do Screen.drawRectangle(x+size-2, y+size, x+size, y+(size*2));
+        }
+        if ((digit & 8) > 0) {
+            do Screen.drawRectangle(x, y+(size*2)-2, x+size, y+(size*2));
+        }
+        if ((digit & 16) > 0) {
+            do Screen.drawRectangle(x, y+size, x+2, y+(size*2));
+        }
+        if ((digit & 32) > 0) {
+            do Screen.drawRectangle(x, y, x+2, y+size);
+        }
+        if ((digit & 64) > 0) {
+            do Screen.drawRectangle(x, y+size-2, x+size, y+size);
+        }
+
+        return;
+    }
+}
